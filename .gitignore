@@ -1,0 +1,4 @@
+web/node_modules/
+web/dist/
+plants.csv
+__pycache__/

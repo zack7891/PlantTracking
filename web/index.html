@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Record what you planted, when and how many acres, then see totals by crop and month.">
+  <title>PlantTracking</title>
+  <link rel="icon" href="https://zack7891.github.io/assets/z.svg?v=3" type="image/svg+xml">
+  <link rel="stylesheet" href="https://zack7891.github.io/assets/site.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="zb-top"><a class="zb-brand" href="https://zack7891.github.io/" aria-label="Home"><svg viewBox="-230 -932 1155 1155" height="46" width="46" aria-hidden="true"><circle cx="347" cy="-355" r="577" fill="#0c1512"/><path transform="scale(1 -1)" d="M164 346 171 366H524L516 346ZM452 216Q452 216 454 226Q456 235 456 235Q492 230 526 216Q559 203 580 180Q602 156 602 119Q602 61 558 24Q515 -14 441 -14Q394 -14 358 -2Q322 9 290 24Q258 40 223 52Q188 63 142 63Q121 63 102 59Q84 55 64 48Q42 16 16 -1Q-10 -18 -24 -5Q-36 6 -22 28Q-8 50 45 70L625 640Q574 588 518 557Q461 526 402 526Q363 526 334 532Q304 537 280 544Q257 551 238 556Q218 562 199 562Q186 562 178 557Q170 552 170 539Q170 525 186 512Q202 500 243 492Q243 492 240 482Q238 473 238 473Q203 479 169 492Q135 505 114 529Q92 553 92 589Q92 647 136 684Q179 722 253 722Q300 722 336 710Q372 699 404 684Q436 668 471 656Q506 645 552 645Q573 645 592 649Q610 653 630 660Q653 692 678 709Q703 726 718 713Q730 703 716 680Q702 658 649 638L69 68Q120 120 177 151Q234 182 293 182Q332 182 362 176Q391 171 414 164Q438 157 458 152Q477 146 496 146Q509 146 517 151Q525 156 525 169Q525 183 509 196Q493 208 452 216Z" fill="#fff" stroke="#fff" stroke-width="24" stroke-linejoin="round"/></svg></a><nav class="zb-nav" aria-label="Site"><a href="https://zack7891.github.io/#projects">Projects</a><a href="https://zack7891.github.io/#experience">Experience</a><a href="https://zack7891.github.io/#skills">Skills</a><a href="https://zack7891.github.io/#contact">Contact</a></nav><a class="zb-code" href="https://github.com/zack7891/PlantTracking" target="_blank" rel="noopener">Code</a></header>
+<div class="zb-hero"><span class="zb-tag zb-mint">App</span><h1>PlantTracking</h1><p class="zb-lede">Record what you planted, when and how many acres. See totals by crop and month.</p></div>
+
+<main class="app">
+  <div class="side">
+    <form id="form" class="card" novalidate>
+      <h2 id="form-title">Add a planting</h2>
+      <label for="plantType">Plant type</label>
+      <input id="plantType" list="known" autocomplete="off" maxlength="80" placeholder="Sweet corn" aria-describedby="plantType-error">
+      <datalist id="known"></datalist>
+      <p class="error" id="plantType-error" role="alert" hidden></p>
+      <label for="date">Planting date</label>
+      <input id="date" type="date" min="1900-01-01" max="2100-12-31" aria-describedby="date-error">
+      <p class="error" id="date-error" role="alert" hidden></p>
+      <label for="acres">Acres planted</label>
+      <input id="acres" inputmode="decimal" autocomplete="off" placeholder="12.5" aria-describedby="acres-error">
+      <p class="error" id="acres-error" role="alert" hidden></p>
+      <div class="row">
+        <button type="submit" class="main" id="save">Save planting</button>
+        <button type="button" id="cancel" hidden>Cancel</button>
+      </div>
+    </form>
+    <div class="files">
+      <button type="button" id="export">Export CSV</button>
+      <button type="button" id="import">Import CSV</button>
+      <button type="button" id="clear">Delete all</button>
+      <input type="file" id="file" accept=".csv,text/csv" hidden>
+    </div>
+    <p class="fine" id="storage">Records are saved only in this browser, on this device. Export a copy to keep them safe. Files work with the Python version too.</p>
+  </div>
+
+  <div class="card" id="empty">
+    <h2>Nothing planted yet</h2>
+    <p class="sum">Add your first planting, import a CSV, or look around with sample records.</p>
+    <button type="button" id="sample">Load sample plantings</button>
+  </div>
+
+  <div class="results" id="filled" hidden>
+    <div class="filter" id="filter"><label for="year">Show</label><select id="year"></select></div>
+    <dl class="stats">
+      <div><dt>Acres</dt><dd id="stat-acres"></dd></div>
+      <div><dt>Crops</dt><dd id="stat-crops"></dd></div>
+      <div><dt>Plantings</dt><dd id="stat-count"></dd></div>
+    </dl>
+    <section class="card"><h2>Acres by crop</h2><ul class="crops" id="crops"></ul></section>
+    <section class="card"><h2>Acres by planting month</h2><ul class="months" id="months"></ul></section>
+    <section class="card"><h2>Plantings</h2><ul class="list" id="list"></ul></section>
+  </div>
+</main>
+<div class="toast" id="toast" role="status" hidden><span id="toast-text"></span><button type="button" id="undo">Undo</button></div>
+<div class="zb-foot"><a href="https://zack7891.github.io/#projects">See all projects</a><a href="mailto:zchrybkr@gmail.com">Email me</a></div>
+<script type="module" src="dist/app.js"></script>
+<script src="https://zack7891.github.io/assets/logo.js"></script>
+</body>
+</html>
